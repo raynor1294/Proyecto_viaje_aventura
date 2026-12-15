@@ -22,16 +22,22 @@ def show_client_menu(session: dict) -> bool:
                 destinos = list_destinations(session, include_retired=False)
                 if not destinos:
                     print("No hay destinos disponibles en este momento.")
-                for d in destinos:
-                    print(f"- {d.name} ({d.country}): {d.description} | Valor ref: ${d.base_cost:,.0f}")
+                else:
+                    print("\n--- DESTINOS DISPONIBLES ---")
+                    for d in destinos:
+                        print(f"- {d.name} ({d.country}): {d.description} | Valor ref: ${d.base_cost:,.0f}")
+                input("\nPresione ENTER para volver al menú...")
 
             elif opt == "2":
                 paquetes = list_packages(session)
                 if not paquetes:
                     print("No hay paquetes registrados actualmente.")
-                for p in paquetes:
-                    rutas = " -> ".join([d.name for _, d in p.destinations])
-                    print(f"[{p.id}] {p.name} | Dificultad: {p.difficulty_level} | Salida: {p.start_date} | Cupos: {p.available_spots} | Precio p/p: ${p.total_price:,.0f}\n    Itinerario: {rutas}")
+                else:
+                    print("\n--- PAQUETES TURÍSTICOS ---")
+                    for p in paquetes:
+                        rutas = " -> ".join([d.name for _, d in p.destinations])
+                        print(f"[{p.id}] {p.name} | Dificultad: {p.difficulty_level} | Salida: {p.start_date} | Cupos: {p.available_spots} | Precio p/p: ${p.total_price:,.0f}\n    Itinerario: {rutas}")
+                input("\nPresione ENTER para volver al menú...")
 
             elif opt == "3":
                 paquetes = [p for p in list_packages(session) if p.available_spots > 0]

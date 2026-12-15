@@ -51,8 +51,10 @@ def _manage_destinations(session: dict):
             did = create_destination(session, name, country, desc, cost)
             print(f"Destino registrado correctamente con ID #{did}.")
         elif op == "2":
+            print("\n--- LISTADO DE DESTINOS ---")
             for d in list_destinations(session, include_retired=True):
                 print(d.get_info())
+            input("\nPresione ENTER para volver al menú...")
         elif op == "3":
             did = int(input("ID del destino a modificar: "))
             name = prompt_input("Nuevo nombre (máx 80): ", Destination.validate_name)
@@ -91,9 +93,11 @@ def _manage_packages(session: dict):
             pid = create_package(session, name, diff, start, end, spots, dest_ids)
             print(f"Paquete creado con ID #{pid} y precio calculado automáticamente.")
         elif op == "2":
+            print("\n--- LISTADO DE PAQUETES ---")
             for p in list_packages(session):
                 rutas = " -> ".join([d.name for _, d in p.destinations])
                 print(f"[{p.id}] {p.name} ({p.difficulty_level}) | Fechas: {p.start_date} a {p.end_date} | Cupos: {p.available_spots} | Precio: ${p.total_price:,.0f} | Ruta: {rutas}")
+            input("\nPresione ENTER para volver al menú...")
         elif op == "3":
             pid = int(input("ID del paquete a modificar: "))
             name = prompt_input("Nuevo nombre (máx 80): ", TravelPackage.validate_name)
